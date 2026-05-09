@@ -11,13 +11,13 @@ uv sync
 Run the server:
 
 ```powershell
-uv run send-mail-mcp
+uv run python -m send_mail_mcp.server
 ```
 
 Typical MCP client command:
 
 ```powershell
-uv --directory D:\opt\packages\send-mail-mcp run send-mail-mcp
+uv --directory D:\opt\packages\send-mail-mcp run python -m send_mail_mcp.server
 ```
 
 ## Configuration
@@ -138,7 +138,9 @@ Connects to the configured SMTP server and authenticates, without sending an ema
         "--directory",
         "D:\\opt\\packages\\send-mail-mcp",
         "run",
-        "send-mail-mcp"
+        "python",
+        "-m",
+        "send_mail_mcp.server"
       ],
       "env": {
         "SMTP_HOST": "smtp.gmail.com",
